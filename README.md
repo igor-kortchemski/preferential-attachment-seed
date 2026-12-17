@@ -97,9 +97,16 @@ Solution in `leanchecker` and NanoDa. It runs without the Linux sandbox of `lake
 not an official Palomar report. The [CI workflow](.github/workflows/lean_action_ci.yml) runs the
 build above, elaborates the Challenge and checks the axioms of the 18 results.
 
-On 17 December 2026, a clean local build with warnings treated as errors passed, and so did a local run
-of the Comparator tools on Theorem 1 (statement comparison, axiom check, `leanchecker` and NanoDa
-replay). The official Palomar preflight and the CI have not been run.
+On 17 December 2026, on commit `8edd9b8`, the
+[CI](https://github.com/igor-kortchemski/preferential-attachment-seed/actions/runs/49991358307) and
+the submitter's [Palomar full mechanical
+preflight](https://github.com/igor-kortchemski/preferential-attachment-seed/actions/runs/49991365407)
+(profile `palomar-standard-v1`, request `yrllznit8b1b`) passed. The preflight compares Theorem 1
+with the Challenge, checks its axioms and replays its proof in Lean's kernel, NanoDa and con-ron.
+Later commits change documentation only. Before publication, a clean local build with warnings
+treated as errors and a local run of the Comparator tools (`leanchecker` and NanoDa replay) had
+passed on the same Lean files. The preflight is distinct from Palomar's own verification of a
+submitted commit.
 
 ## How it was made
 

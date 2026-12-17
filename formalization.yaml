@@ -65,11 +65,12 @@ automation:
       models: [Claude, GPT, Kimi, Gemini]
       framework: Claude Code coordinator with workers from the Claude, GPT and Kimi families
       tool_setup: >-
-        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements were
-        drafted, read back and audited by agents before proof work, and then fixed.
-        Two AI reviewers (GPT and Gemini
-        families) approved them provisionally before proof work, and the author
-        ratified them on 17 December 2026, after the proofs. After the proofs, an independent agent audited every result again.
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements
+        were drafted, read back and audited by agents before proof work, and
+        then fixed. Two AI reviewers (GPT and Gemini families) approved them
+        provisionally before proof work, and the author ratified them on 17
+        December 2026, after the proofs. After the proofs, an independent
+        agent audited every result again.
       prompting_notes: >-
         Formalize every numbered result of the paper without assuming results of
         the cited literature; when a printed argument is wrong, repair it and record
@@ -91,9 +92,15 @@ review:
     - AI audit agents (Claude and GPT families)
     - AI statement reviewers (GPT and Gemini families)
   notes: >-
-    On 17 December 2026, a clean local build with warnings treated as errors passed, and so did a local run
-    of the Comparator tools on Theorem 1 (statement comparison, axiom check, leanchecker and NanoDa
-    replay). The official Palomar preflight and the CI have not been run.
+    On 17 December 2026, on commit 8edd9b8, the CI and the submitter's Palomar
+    full mechanical preflight (profile palomar-standard-v1, request
+    yrllznit8b1b) passed. The preflight compares Theorem 1 with the Challenge,
+    checks its axioms and replays its proof in Lean's kernel, NanoDa and
+    con-ron. Later commits change documentation only. Before publication, a
+    clean local build with warnings treated as errors and a local run of the
+    Comparator tools (leanchecker and NanoDa replay) had passed on the same
+    Lean files. The preflight is distinct from Palomar's own verification of a
+    submitted commit.
 alignment:
   namespace: PreferentialAttachmentSeed
   statements:
