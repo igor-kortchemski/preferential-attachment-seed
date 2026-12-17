@@ -1,0 +1,38 @@
+name: Palomar full mechanical preflight
+
+# Manual dispatch only. Runs Palomar's official verifier (mode: full) on this commit.
+# It does not submit or register a result; inspect its mechanical report afterwards.
+# Single entry: comparator.json with formalization.yaml at the repository root.
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Exactly 12 lowercase letters or digits"
+        required: true
+        type: string
+      authorization_relationship:
+        description: "Truthful relationship to the formalization (recorded in the report)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: ${{ !github.event.repository.private }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@371b10270cd842146ac1d535cfa756092da526ff
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 371b10270cd842146ac1d535cfa756092da526ff
+      request_id: ${{ inputs.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        ${{ format(
+          '{{"comparator_config_path":{0},"formalization_metadata_path":{1},"authorization_relationship":{2}}}',
+          toJSON('comparator.json'),
+          toJSON('formalization.yaml'),
+          toJSON(inputs.authorization_relationship)
+        ) }}

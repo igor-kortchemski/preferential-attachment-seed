@@ -1,0 +1,193 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Scaling limits and influence of the seed graph in preferential attachment trees
+  description: >-
+    Lean 4 formalization of the paper of the same title by N. Curien, T. Duquesne,
+    I. Kortchemski and I. Manolescu. Start from a finite tree S, the seed, and add
+    vertices one by one, each joined to an existing vertex chosen with probability
+    proportional to its degree. The compared result, Theorem 1, states that the
+    seed keeps an influence: let d(S1, S2) be the limit, as n tends to infinity, of
+    the total variation distance between the laws of the trees with n vertices
+    started from S1 and S2, considered up to isomorphism; then d is a metric on
+    trees with at least three vertices, considered up to isomorphism. In
+    particular the laws started from two different seeds stay at a positive
+    distance. The repository also proves the other 17 numbered results of the
+    paper, among them the almost sure convergence of the rescaled looptrees of
+    these trees to the Brownian looptree (Theorem 2 and Corollary 3), and the
+    fact that its Hausdorff dimension is 2 (Proposition 4).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [05C80, 60J80, 60F17, 60J50, 05C05]
+sources:
+  - title: Scaling limits and influence of the seed graph in preferential attachment trees
+    authors: [Nicolas Curien, Thomas Duquesne, Igor Kortchemski, Ioan Manolescu]
+    id: arXiv:1406.1758v1
+    type: paper
+    location: https://arxiv.org/abs/1406.1758v1
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published in J. Éc. polytech. Math. 2 (2015), 1–34, doi:10.5802/jep.15. Results
+      are cited by their arXiv numbers; results 12 to 18 are 13 to 19 in the published
+      version. The paper is not redistributed in this repository and is not covered
+      by the code license. Corrections are listed in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f.
+      The proof of Theorem 1 uses its results on decorated embeddings. The
+      Challenge imports only Mathlib.
+status:
+  scope: >-
+    The compared target, listed in comparator.json and stated in Challenge.lean
+    with Mathlib imports only, is Theorem 1 (PreferentialAttachmentSeed.theorem1).
+    The sorry of the Challenge is a deliberate hole, excluded from the counts
+    below. The repository proves all 18 numbered results of the paper; its
+    unnumbered remarks are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PreferentialAttachmentSeed.theorem1
+      file: PreferentialAttachmentSeed/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude, GPT, Kimi, Gemini]
+      framework: Claude Code coordinator with workers from the Claude, GPT and Kimi families
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements were
+        drafted, read back and audited by agents before proof work, and then fixed.
+        Two AI reviewers (GPT and Gemini
+        families) approved them provisionally before proof work, and the author
+        ratified them on 17 December 2026, after the proofs. After the proofs, an independent agent audited every result again.
+      prompting_notes: >-
+        Formalize every numbered result of the paper without assuming results of
+        the cited literature; when a printed argument is wrong, repair it and record
+        the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the direction
+    of Igor Kortchemski, a coauthor of the paper. Agent audits are not human peer
+    review, and no human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    Theorem 1 also asserts that the limit defining d exists, for trees with at
+    least two vertices, which the paper attributes to Bubeck, Mossel and Rácz; the metric is stated as
+    a list of properties of representatives of isomorphism classes. It is deduced
+    from Proposition 5 as in the paper, whose proof of Proposition 5 needs repairs. For the other
+    results, see the table of FORMALIZATION_REPORT.md.
+review:
+  status: "agent-audited; statements ratified by the author; proofs kernel-checked, not human-reviewed"
+  reviewers:
+    - AI audit agents (Claude and GPT families)
+    - AI statement reviewers (GPT and Gemini families)
+  notes: >-
+    On 17 December 2026, a clean local build with warnings treated as errors passed, and so did a local run
+    of the Comparator tools on Theorem 1 (statement comparison, axiom check, leanchecker and NanoDa
+    replay). The official Palomar preflight and the CI have not been run.
+alignment:
+  namespace: PreferentialAttachmentSeed
+  statements:
+    - source: Theorem 1
+      lean: PreferentialAttachmentSeed.theorem1
+      module: PreferentialAttachmentSeed.Statements
+      status: proved
+      note: >-
+        Also asserts that the limit defining d exists, for trees with at least two vertices.
+    - source: Theorem 2
+      lean: PreferentialAttachmentSeed.theorem2
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        Simple graphs: loops and multiple edges do not change the graph distance.
+    - source: Corollary 3
+      lean: PreferentialAttachmentSeed.corollary3
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        Seed with at least two vertices; the limit is described as a gluing.
+    - source: Proposition 4
+      lean: PreferentialAttachmentSeed.proposition4
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+    - source: Proposition 5
+      lean: PreferentialAttachmentSeed.proposition5
+      module: PreferentialAttachmentSeed.Statements
+      status: proved
+      note: >-
+        For the filtrations of the trees up to isomorphism and of the labelled trees.
+    - source: Lemma 6
+      lean: PreferentialAttachmentSeed.lemma6
+      module: PreferentialAttachmentSeed.Statements
+      status: proved
+      note: >-
+        For the same two filtrations.
+    - source: Corollary 7
+      lean: PreferentialAttachmentSeed.corollary7
+      module: PreferentialAttachmentSeed.Statements
+      status: proved
+    - source: Lemma 8
+      lean: PreferentialAttachmentSeed.lemma8
+      module: PreferentialAttachmentSeed.Statements
+      status: proved
+    - source: Lemma 9
+      lean: PreferentialAttachmentSeed.lemma9
+      module: PreferentialAttachmentSeed.Statements
+      status: proved
+      note: >-
+        With the corrected definition of the observable of a pair of trees.
+    - source: Proposition 10
+      lean: PreferentialAttachmentSeed.proposition10
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        For multigraphs and for simple graphs.
+    - source: Lemma 11
+      lean: PreferentialAttachmentSeed.lemma11
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+    - source: Proposition 12
+      lean: PreferentialAttachmentSeed.proposition12
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+    - source: Lemma 13
+      lean: PreferentialAttachmentSeed.lemma13
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        Stated for the k + 1 points x_0, …, x_k.
+    - source: Proposition 14
+      lean: PreferentialAttachmentSeed.proposition14
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        Seed with at least two vertices; for the whole process and for each fixed n.
+    - source: Lemma 15
+      lean: PreferentialAttachmentSeed.lemma15
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+    - source: Proposition 16
+      lean: PreferentialAttachmentSeed.proposition16
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        The law in (ii) is stated by the existence of a coupling.
+    - source: Proposition 17
+      lean: PreferentialAttachmentSeed.proposition17
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+    - source: Proposition 18
+      lean: PreferentialAttachmentSeed.proposition18
+      module: PreferentialAttachmentSeed.LooptreeStatements
+      status: proved
+      note: >-
+        The definition of the Poisson boundary includes harmonicity of the measures and preservation of bounds; the tail boundary is shown to be one.

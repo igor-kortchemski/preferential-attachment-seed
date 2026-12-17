@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Scaling limits and influence of the seed graph in preferential attachment trees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/preferential-attachment-seed
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - preferential attachment
+  - looptrees
+  - Brownian tree
+  - Poisson boundary
+abstract: >-
+  Lean 4 formalization of "Scaling limits and influence of the seed graph in
+  preferential attachment trees" by N. Curien, T. Duquesne, I. Kortchemski and
+  I. Manolescu (arXiv:1406.1758v1). All 18 numbered results of the paper are
+  proved, without assuming any result of the cited literature. The proofs use
+  only the axioms propext, Classical.choice and Quot.sound. Produced with AI
+  assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: Scaling limits and influence of the seed graph in preferential attachment trees
+    authors:
+      - family-names: Curien
+        given-names: Nicolas
+      - family-names: Duquesne
+        given-names: Thomas
+      - family-names: Kortchemski
+        given-names: Igor
+      - family-names: Manolescu
+        given-names: Ioan
+    journal: Journal de l'École polytechnique — Mathématiques
+    volume: 2
+    year: 2015
+    start: 1
+    end: 34
+    doi: 10.5802/jep.15
+    url: https://doi.org/10.5802/jep.15

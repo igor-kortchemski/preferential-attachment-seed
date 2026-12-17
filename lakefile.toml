@@ -1,0 +1,28 @@
+name = "preferential_attachment_seed"
+version = "0.1.0"
+defaultTargets = ["PreferentialAttachmentSeed"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Mathlib v4.35.0
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "bgw"
+git = "https://github.com/igor-kortchemski/random-trees-lean.git"
+# random-trees-lean v1.1.0
+rev = "099711584b85c3fbd80ed0601fe9f370fe074f5f"
+
+[[lean_lib]]
+name = "PreferentialAttachmentSeed"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
